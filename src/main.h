@@ -1,20 +1,30 @@
 #ifndef MAIN_H
 #define MAIN_H
 
-#include <ESP32Servo.h>
+#include <Adafruit_PWMServoDriver.h>
 
-extern const int SERVO1_PIN;
-extern const int SERVO2_PIN;
+extern const int SDA_PIN;
+extern const int SCL_PIN;
 
-extern int servo1_middle;
-extern int servo2_middle;
+extern const int FINGER1_SERVO1;
+extern const int FINGER1_SERVO2;
+extern const int FINGER2_SERVO1;
+extern const int FINGER2_SERVO2;
+extern const int FINGER3_SERVO1;
+extern const int FINGER3_SERVO2;
+extern const int FINGER4_SERVO1;
+extern const int FINGER4_SERVO2;
 
-extern Servo servo1;
-extern Servo servo2;
+extern int servo_middle[8];
 
-void CloseFinger();
-void OpenFinger();
+extern Adafruit_PWMServoDriver pwm;
+
+void CloseFinger(int fingerIndex);
+void OpenFinger(int fingerIndex);
+void CloseAllFingers();
+void OpenAllFingers();
 void Side();
 void SerialCalibration();
+void SetServoPosition(int channel, int position);
 
 #endif
