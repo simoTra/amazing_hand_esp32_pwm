@@ -160,6 +160,8 @@
                 <button onclick="send('open')">Open All</button>
                 <button onclick="send('close')">Close All</button>
                 <button onclick="send('center')">Center</button>
+                <button onclick="send('middleFinger')">Middle finger</button>
+                <button onclick="send('rockAndRoll')">R&R</button>
                 <button onclick="send('wave')">Wave</button>
                 <button onclick="send('play')">Play Demo</button>
                 <button onclick="send('stop')">Stop Demo</button>
@@ -224,7 +226,7 @@
     </div>
 
     <script>
-        setInterval(updateStatus, 2000);
+        setInterval(updateStatus, 10000); // aggiorno lo stato ogni 10 secondi
 
         async function send(cmd) {
             try {

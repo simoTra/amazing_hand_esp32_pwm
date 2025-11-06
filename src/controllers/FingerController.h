@@ -18,6 +18,9 @@ public:
     void startWaveGesture();
     bool isWaveInProgress() const { return waveInProgress; }
 
+    void middleFinger();
+    void rockAndRoll();
+
 private:
     ServoController& servoController;
 

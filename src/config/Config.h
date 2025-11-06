@@ -19,7 +19,7 @@ public:
 
     // WiFi Access Point Configuration
     static const uint8_t WIFI_AP_CHANNEL = 6;
-    static const uint8_t WIFI_MAX_CONNECTIONS = 4;
+    static const uint8_t WIFI_MAX_CONNECTIONS = 1;
     // Default AP IP will be 192.168.4.1
 
     // Servo

@@ -145,3 +145,13 @@ void FingerController::setWavePosition(int16_t offset) {
         servoController.setPosition(i + 1, middle2 + offset);
     }
 }
+
+void FingerController::middleFinger(){
+    closeAllFingers();
+    openFinger(1);
+}
+
+void FingerController::rockAndRoll(){
+    openAllFingers();
+    closeFinger(1);
+}

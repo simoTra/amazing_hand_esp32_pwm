@@ -10,7 +10,7 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hand Controller</title>
+    <title>Ms Hand Controller</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -127,7 +127,7 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
 </head>
 <body>
     <div class="container">
-        <h1>Hand Controller</h1>
+        <h1>Ms Hand Controller</h1>
         
         <div class="status">
             Mode: <span id="mode">Normal</span> | 
@@ -167,6 +167,8 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
                 <button onclick="send('open')">Open All</button>
                 <button onclick="send('close')">Close All</button>
                 <button onclick="send('center')">Center</button>
+                <button onclick="send('middleFinger')">Middle finger</button>
+                <button onclick="send('rockAndRoll')">R&R</button>
                 <button onclick="send('wave')">Wave</button>
                 <button onclick="send('play')">Play Demo</button>
                 <button onclick="send('stop')">Stop Demo</button>
@@ -231,7 +233,7 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
     </div>
 
     <script>
-        setInterval(updateStatus, 2000);
+        setInterval(updateStatus, 10000); // aggiorno lo stato ogni 10 secondi
 
         async function send(cmd) {
             try {

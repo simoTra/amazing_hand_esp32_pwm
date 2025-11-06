@@ -64,7 +64,14 @@ bool CommandHandler::processNormalCommand(const String& command) {
     }
     else if (cmd == "wave") {
         fingerController.startWaveGesture();
-        Serial.println("Performing wave gesture");
+        return true;
+    }
+    else if (cmd == "middlefinger") {
+        fingerController.middleFinger();
+        return true;
+    }
+    else if (cmd == "rockandroll") {
+        fingerController.rockAndRoll();
         return true;
     }
     else if (cmd == "help" || cmd == "?") {
