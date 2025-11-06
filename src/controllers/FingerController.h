@@ -5,9 +5,10 @@
 #include "ServoController.h"
 #include "../config/Config.h"
 
-class FingerController {
+class FingerController
+{
 public:
-    explicit FingerController(ServoController& servoController);
+    explicit FingerController(ServoController &servoController);
 
     bool openFinger(uint8_t fingerIndex);
     bool closeFinger(uint8_t fingerIndex);
@@ -21,10 +22,15 @@ public:
     void middleFinger();
     void rockAndRoll();
 
-private:
-    ServoController& servoController;
+    void startDemo();
+    bool updateDemo();
+    bool isDemoInProgress() const { return demoInProgress; }
 
-    enum WaveState {
+private:
+    ServoController &servoController;
+
+    enum WaveState
+    {
         WAVE_IDLE,
         WAVE_OPENING,
         WAVE_WAVING,
@@ -38,6 +44,21 @@ private:
     bool waveDirection; // true = up, false = down
 
     void setWavePosition(int16_t offset);
+
+    // Demo state machine
+    enum DemoState
+    {
+        DEMO_IDLE,
+        DEMO_WAVING,
+        DEMO_MIDDLE_FINGER,
+        DEMO_ROCK_AND_ROLL,
+        DEMO_CENTERING
+    };
+
+    DemoState demoState;
+    bool demoInProgress;
+    uint8_t demoWaveCount;
+    unsigned long demoTimer;
 };
 
 #endif
