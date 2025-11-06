@@ -1,9 +1,11 @@
 #include "CalibrationManager.h"
 
 CalibrationManager::CalibrationManager(ServoController& servoController,
-                                       FingerController& fingerController)
+                                       FingerController& fingerController,
+                                       EEPROMManager& eepromManager)
     : servoController(servoController),
       fingerController(fingerController),
+      eepromManager(eepromManager),
       calibrating(false),
       lastUpdateTime(0) {
     // Initialize temp positions
@@ -158,10 +160,11 @@ void CalibrationManager::saveCalibration() {
     for (uint8_t i = 0; i < Config::NUM_SERVOS; i++) {
         servoController.setMiddlePosition(i, tempMiddlePositions[i]);
     }
-
-    Serial.println("Calibration saved!");
     showValues();
 
-    //TODO DA METTERE QUI IL SALVATAGGIO NELLA EEPROM
-    Serial.println("Non salvo ancora nella eeprom!!");
+    if (eepromManager.saveCalibration(tempMiddlePositions)) {
+        Serial.println("Calibration persisted to EEPROM - will survive restarts!");
+    } else {
+        Serial.println("WARNING: Failed to save to EEPROM - calibration will be lost on restart");
+    }
 }

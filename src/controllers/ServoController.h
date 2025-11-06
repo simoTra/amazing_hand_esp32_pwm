@@ -16,6 +16,7 @@ public:
     bool isInitialized() const { return initialized; }
     uint16_t getMiddlePosition(uint8_t channel) const;
     bool setMiddlePosition(uint8_t channel, uint16_t pwmValue);
+    void loadMiddlePositions(const uint16_t* positions);
     uint16_t* getMiddlePositions() { return middlePositions; }
 
 private:

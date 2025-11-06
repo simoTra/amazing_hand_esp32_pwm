@@ -5,10 +5,11 @@
 #include "../controllers/ServoController.h"
 #include "../controllers/FingerController.h"
 #include "../config/Config.h"
+#include "EEPROMManager.h"
 
 class CalibrationManager {
 public:
-    CalibrationManager(ServoController& servoController, FingerController& fingerController);
+    CalibrationManager(ServoController& servoController, FingerController& fingerController, EEPROMManager& eepromManager);
 
     void enterCalibrationMode();
     void exitCalibrationMode();
@@ -19,6 +20,7 @@ public:
 private:
     ServoController& servoController;
     FingerController& fingerController;
+    EEPROMManager& eepromManager;
 
     bool calibrating;
     uint16_t tempMiddlePositions[Config::NUM_SERVOS];

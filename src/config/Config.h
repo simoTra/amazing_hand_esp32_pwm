@@ -17,6 +17,11 @@ public:
     // Serial
     static const uint32_t SERIAL_BAUD_RATE = 115200;
 
+    // WiFi Access Point Configuration
+    static const uint8_t WIFI_AP_CHANNEL = 6;
+    static const uint8_t WIFI_MAX_CONNECTIONS = 4;
+    // Default AP IP will be 192.168.4.1
+
     // Servo
     static const uint8_t NUM_SERVOS = 8;
     static const uint8_t NUM_FINGERS = 4;
@@ -30,7 +35,7 @@ public:
     // Movement Parameters
     static const int16_t FINGER_OPEN_OFFSET = 100;
     static const int16_t FINGER_CLOSE_OFFSET = -600;
-    static const int16_t WAVE_OFFSET = 50;
+    static const int16_t WAVE_OFFSET = 75;
 
     // Timing (milliseconds)
     static const unsigned long IDLE_TIMEOUT = 30000;

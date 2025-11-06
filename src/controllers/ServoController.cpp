@@ -74,6 +74,12 @@ bool ServoController::setMiddlePosition(uint8_t channel, uint16_t pwmValue) {
     return true;
 }
 
+void ServoController::loadMiddlePositions(const uint16_t* positions) {
+    for (uint8_t i = 0; i < Config::NUM_SERVOS; i++) {
+        middlePositions[i] = constrainPWM(positions[i]);
+    }
+}
+
 uint16_t ServoController::constrainPWM(uint16_t value) const {
     return constrain(value, Config::SERVO_MIN_PWM, Config::SERVO_MAX_PWM);
 }

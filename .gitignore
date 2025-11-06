@@ -4,3 +4,4 @@
 .vscode/launch.json
 .vscode/ipch
 architecture.md
+src/config/Secrets.h
