@@ -32,16 +32,15 @@ private:
     enum WaveState
     {
         WAVE_IDLE,
-        WAVE_OPENING,
-        WAVE_WAVING,
-        WAVE_CENTERING
+        WAVE_OPEN,
+        WAVE_LEFT,
+        WAVE_RIGHT,
+        WAVE_CENTER
     };
 
     WaveState waveState;
     bool waveInProgress;
-    uint8_t waveCount;
     unsigned long waveTimer;
-    bool waveDirection; // true = up, false = down
 
     void setWavePosition(int16_t offset);
 

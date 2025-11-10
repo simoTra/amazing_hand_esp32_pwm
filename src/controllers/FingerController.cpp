@@ -4,9 +4,7 @@ FingerController::FingerController(ServoController &servoController)
     : servoController(servoController),
       waveState(WAVE_IDLE),
       waveInProgress(false),
-      waveCount(0),
       waveTimer(0),
-      waveDirection(true),
       demoState(DEMO_IDLE),
       demoInProgress(false),
       demoWaveCount(0),
@@ -89,11 +87,9 @@ void FingerController::centerAllFingers()
 void FingerController::startWaveGesture()
 {
     Serial.println("Starting hand wave gesture");
-    waveState = WAVE_OPENING;
+    waveState = WAVE_OPEN;
     waveInProgress = true;
-    waveCount = 0;
     waveTimer = millis();
-    waveDirection = true;
 }
 
 bool FingerController::updateWaveGesture()
@@ -104,46 +100,41 @@ bool FingerController::updateWaveGesture()
     }
 
     unsigned long currentTime = millis();
+    unsigned long elapsed = currentTime - waveTimer;
 
     switch (waveState)
     {
-    case WAVE_OPENING:
+    case WAVE_OPEN:
         openAllFingers();
         waveTimer = currentTime;
-        waveState = WAVE_WAVING;
+        waveState = WAVE_LEFT;
         break;
 
-    case WAVE_WAVING:
-        if (currentTime - waveTimer >= Config::WAVE_DELAY)
+    case WAVE_LEFT:
+        if (elapsed >= Config::WAVE_DELAY)
         {
-            if (waveDirection)
-            {
-                setWavePosition(Config::WAVE_OFFSET);
-                waveDirection = false;
-            }
-            else
-            {
-                setWavePosition(-Config::WAVE_OFFSET);
-                waveDirection = true;
-                waveCount++;
-
-                if (waveCount >= 1)
-                {
-                    waveState = WAVE_CENTERING;
-                }
-            }
+            setWavePosition(Config::WAVE_OFFSET);
             waveTimer = currentTime;
+            waveState = WAVE_RIGHT;
         }
         break;
 
-    case WAVE_CENTERING:
-        if (currentTime - waveTimer >= Config::WAVE_DELAY)
+    case WAVE_RIGHT:
+        if (elapsed >= Config::WAVE_DELAY)
+        {
+            setWavePosition(-Config::WAVE_OFFSET);
+            waveTimer = currentTime;
+            waveState = WAVE_CENTER;
+        }
+        break;
+
+    case WAVE_CENTER:
+        if (elapsed >= Config::WAVE_DELAY)
         {
             centerAllFingers();
             waveTimer = currentTime;
             waveState = WAVE_IDLE;
             waveInProgress = false;
-            Serial.println("Wave gesture complete");
             return true;
         }
         break;

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ms Hand Controller</title>
+    <title>Amazing Hand Controller</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -120,7 +120,7 @@
 </head>
 <body>
     <div class="container">
-        <h1>Hand Controller</h1>
+        <h1>Amazing Hand Controller</h1>
         
         <div class="status">
             Mode: <span id="mode">Normal</span> | 
@@ -226,8 +226,8 @@
     </div>
 
     <script>
-        setInterval(updateStatus, 10000); // aggiorno lo stato ogni 10 secondi
-
+        setInterval(updateStatus, 10000); 
+        
         async function send(cmd) {
             try {
                 const r = await fetch('/api/command', {

@@ -10,7 +10,7 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ms Hand Controller</title>
+    <title>Amazing Hand Controller</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -127,7 +127,7 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
 </head>
 <body>
     <div class="container">
-        <h1>Ms Hand Controller</h1>
+        <h1>Amazing Hand Controller</h1>
         
         <div class="status">
             Mode: <span id="mode">Normal</span> | 

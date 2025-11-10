@@ -66,6 +66,7 @@ void loop()
     switch (stateManager.getCurrentMode())
     {
     case StateManager::MODE_NORMAL:
+        fingerController.updateWaveGesture();
         break;
 
     case StateManager::MODE_CALIBRATION:
