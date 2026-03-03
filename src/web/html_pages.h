@@ -240,7 +240,7 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
                 const r = await fetch('/api/command', {
                     method: 'POST',
                     headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-                    body: 'cmd=' + cmd
+                    body: 'cmd=' + encodeURIComponent(cmd)
                 });
                 const d = await r.json();
                 showMsg(d.status === 'ok' ? 'OK: ' + cmd : 'Failed', d.status === 'ok' ? 'success' : 'error');

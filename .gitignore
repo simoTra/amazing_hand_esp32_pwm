@@ -5,3 +5,5 @@
 .vscode/ipch
 architecture.md
 src/config/Secrets.h
+.DS_Store
+**/.DS_Store
